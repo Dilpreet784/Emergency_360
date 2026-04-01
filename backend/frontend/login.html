@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency360 — Access Portal</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;700;900&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['Chivo', 'sans-serif'],
+                        body: ['IBM Plex Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#09090B] font-body text-zinc-50 min-h-screen">
+
+<div class="min-h-screen flex">
+    <!-- Left Panel -->
+    <div class="hidden lg:flex lg:w-1/2 relative overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1767990375666-8df94ab0f9e6?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHwxfHxlbWVyZ2VuY3klMjBzaXJlbiUyMGxpZ2h0cyUyMG5pZ2h0fGVufDB8fHx8MTc3NTAyNDgyMnww&ixlib=rb-4.1.0&q=85"
+             class="absolute inset-0 w-full h-full object-cover"
+             alt="Emergency lights">
+        <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/70 to-black/90"></div>
+        <div class="relative z-10 flex flex-col justify-between p-12 w-full">
+            <div>
+                <div class="flex items-center gap-3 mb-2">
+                    <div class="w-10 h-10 rounded-md bg-red-600 flex items-center justify-center">
+                        <i class="ph-bold ph-siren text-white text-xl"></i>
+                    </div>
+                    <span class="font-heading font-bold text-xl tracking-tight">Emergency360</span>
+                </div>
+                <p class="text-zinc-500 text-sm font-mono tracking-wide uppercase mt-1">Incident Command System</p>
+            </div>
+            <div class="space-y-6">
+                <div class="border-l-2 border-red-600 pl-4">
+                    <p class="text-zinc-300 text-lg leading-relaxed">"Seconds count in emergencies. Emergency360 keeps your team coordinated and your response time minimal."</p>
+                </div>
+                <div class="flex items-center gap-8 text-zinc-500 text-sm font-mono">
+                    <div class="flex items-center gap-2">
+                        <div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+                        <span>SYSTEM ONLINE</span>
+                    </div>
+                    <span>v2.4.1</span>
+                    <span id="live-clock"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Panel -->
+    <div class="w-full lg:w-1/2 flex items-center justify-center p-6 sm:p-12 relative">
+        <div class="lg:hidden absolute top-6 left-6 flex items-center gap-3">
+            <div class="w-8 h-8 rounded-md bg-red-600 flex items-center justify-center">
+                <i class="ph-bold ph-siren text-white text-sm"></i>
+            </div>
+            <span class="font-heading font-bold text-lg tracking-tight">Emergency360</span>
+        </div>
+
+        <div class="w-full max-w-md">
+            <!-- Tabs -->
+            <div class="flex mb-8 border-b border-zinc-800">
+                <button id="login-tab" class="auth-tab active pb-3 px-4 text-sm font-semibold tracking-wide uppercase border-b-2 border-red-600 text-zinc-50 transition-colors" onclick="switchTab('login')">Sign In</button>
+                <button id="register-tab" class="auth-tab pb-3 px-4 text-sm font-semibold tracking-wide uppercase border-b-2 border-transparent text-zinc-500 hover:text-zinc-300 transition-colors" onclick="switchTab('register')">Register</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" class="space-y-5" onsubmit="handleLogin(event)">
+                <div>
+                    <h1 class="font-heading font-bold text-4xl tracking-tight mb-2">Welcome back</h1>
+                    <p class="text-zinc-500 text-sm">Access your Emergency360 command center</p>
+                </div>
+                <div class="space-y-4 pt-2">
+                    <div>
+                        <label class="block text-xs tracking-widest uppercase font-semibold text-zinc-400 mb-2">Email Address</label>
+                        <input type="email" id="login-email" required placeholder="operator@emergency360.com"
+                               class="bg-[#09090B] border border-zinc-800 rounded-md p-3 text-zinc-50 w-full focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500/30 transition-all placeholder:text-zinc-600">
+                    </div>
+                    <div>
+                        <label class="block text-xs tracking-widest uppercase font-semibold text-zinc-400 mb-2">Password</label>
+                        <div class="relative">
+                            <input type="password" id="login-password" required placeholder="Enter your password"
+                                   class="bg-[#09090B] border border-zinc-800 rounded-md p-3 text-zinc-50 w-full focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500/30 transition-all placeholder:text-zinc-600 pr-10">
+                            <button type="button" onclick="togglePassword('login-password', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-300">
+                                <i class="ph ph-eye text-lg"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="login-error" class="hidden text-red-500 text-sm bg-red-500/10 border border-red-500/20 rounded-md p-3"></div>
+                <button type="submit" class="bg-red-600 text-white font-semibold py-3 px-6 rounded-md hover:bg-red-500 transition-all w-full flex items-center justify-center gap-2 group">
+                    <span>Access Dashboard</span>
+                    <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                </button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="register-form" class="space-y-5 hidden" onsubmit="handleRegister(event)">
+                <p class="text-zinc-400">Register form placeholder</p>
+            </form>
+
+            <!-- Footer -->
+            <p class="text-zinc-600 text-xs mt-8 text-center font-mono">EMERGENCY360 INCIDENT COMMAND SYSTEM</p>
+        </div>
+    </div>
+</div>
+
+<div id="toast-container" class="fixed top-4 right-4 z-[100] space-y-2"></div>
+
+<script src="script.js" defer></script>
+<script>
+    // Redirect if already logged in
+    if (localStorage.getItem('e360_user')) {
+        window.location.href = 'dashboard.html';
+    }
+
+    // Live clock
+    function updateClock() {
+        const el = document.getElementById('live-clock');
+        if (el) el.textContent = new Date().toLocaleTimeString('en-US', { hour12: false });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // Placeholder JS functions
+    function switchTab(tab) {
+        document.getElementById('login-form').classList.toggle('hidden', tab !== 'login');
+        document.getElementById('register-form').classList.toggle('hidden', tab !== 'register');
+        document.getElementById('login-tab').classList.toggle('active', tab === 'login');
+        document.getElementById('register-tab').classList.toggle('active', tab === 'register');
+    }
+
+    function handleLogin(event) {
+        event.preventDefault();
+        const email = document.getElementById('login-email').value;
+        const password = document.getElementById('login-password').value;
+        // Simulate login success
+        localStorage.setItem('e360_user', JSON.stringify({name: 'Operator', email}));
+        alert('Login successful! Redirecting...');
+        window.location.href = 'dashboard.html';
+    }
+
+    function handleRegister(event) {
+        event.preventDefault();
+        alert('Registration simulated. Implement your backend here.');
+    }
+
+    function togglePassword(inputId, btn) {
+        const input = document.getElementById(inputId);
+        if (input.type === 'password') input.type = 'text';
+        else input.type = 'password';
+    }
+</script>
+</body>
+</html>

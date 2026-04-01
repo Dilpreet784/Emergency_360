@@ -1,0 +1,173 @@
+
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #09090B;
+}
+::-webkit-scrollbar-thumb {
+    background: #27272A;
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #3f3f46;
+}
+
+/* Selection */
+::selection {
+    background: rgba(220, 38, 38, 0.3);
+    color: #fafafa;
+}
+
+/* ===== Animations ===== */
+
+/* Panic Button Glow */
+@keyframes panic-pulse {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(220, 38, 38, 0.4), 0 0 40px rgba(220, 38, 38, 0.1);
+    }
+    50% {
+        box-shadow: 0 0 30px rgba(220, 38, 38, 0.6), 0 0 60px rgba(220, 38, 38, 0.2);
+    }
+}
+.panic-glow {
+    animation: panic-pulse 2s ease-in-out infinite;
+}
+
+/* Panic Modal Entrance */
+@keyframes panic-modal-in {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+.panic-modal-animate {
+    animation: panic-modal-in 0.2s ease-out;
+}
+
+/* Slide Up */
+@keyframes slide-up {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.slide-up {
+    animation: slide-up 0.25s ease-out;
+}
+
+/* Fade In */
+@keyframes fade-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.fade-in {
+    animation: fade-in 0.3s ease-out both;
+}
+
+/* Staggered card entrance */
+.incident-card {
+    animation: fade-in 0.3s ease-out both;
+}
+.incident-card:nth-child(1) { animation-delay: 0.02s; }
+.incident-card:nth-child(2) { animation-delay: 0.04s; }
+.incident-card:nth-child(3) { animation-delay: 0.06s; }
+.incident-card:nth-child(4) { animation-delay: 0.08s; }
+.incident-card:nth-child(5) { animation-delay: 0.10s; }
+.incident-card:nth-child(6) { animation-delay: 0.12s; }
+
+/* ===== Navigation ===== */
+.nav-link {
+    color: #a1a1aa; /* zinc-400 */
+}
+.nav-link:hover {
+    color: #fafafa;
+    background: #27272A;
+}
+.nav-link.active {
+    color: #fafafa;
+    background: rgba(220, 38, 38, 0.08);
+    border-left: 2px solid #dc2626;
+}
+
+/* ===== Toast Notifications ===== */
+@keyframes toast-in {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+@keyframes toast-out {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+}
+.toast {
+    animation: toast-in 0.3s ease-out;
+    max-width: 360px;
+}
+.toast.removing {
+    animation: toast-out 0.25s ease-in forwards;
+}
+
+/* ===== Form Focus Glow ===== */
+input:focus,
+textarea:focus,
+select:focus {
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+/* ===== Incident Severity Indicators ===== */
+.severity-high {
+    border-left: 3px solid #dc2626;
+}
+.severity-medium {
+    border-left: 3px solid #f59e0b;
+}
+.severity-low {
+    border-left: 3px solid #10b981;
+}
+
+/* ===== Mobile Sidebar Transition ===== */
+@media (max-width: 1023px) {
+    #sidebar.open {
+        transform: translateX(0) !important;
+    }
+}
+
+/* ===== Team Status Dot ===== */
+@keyframes status-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+.status-on-duty {
+    animation: status-blink 2s ease-in-out infinite;
+}
+
+/* ===== Red Pulse Border (for panic state) ===== */
+@keyframes red-border-pulse {
+    0%, 100% { border-color: rgba(220, 38, 38, 0.3); }
+    50% { border-color: rgba(220, 38, 38, 0.8); }
+}
+.panic-active-border {
+    animation: red-border-pulse 1s ease-in-out infinite;
+}

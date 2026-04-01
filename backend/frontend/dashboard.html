@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emergency360 — Command Center</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+</head>
+
+<body class="bg-[#09090B] text-white">
+
+<div class="flex h-screen">
+
+<!-- SIDEBAR -->
+<div class="w-64 bg-[#18181B] p-4">
+    <h1 class="text-xl font-bold mb-6">Emergency360</h1>
+
+    <button onclick="navigate('dashboard')" class="block w-full text-left mb-2">Dashboard</button>
+    <button onclick="navigate('incidents')" class="block w-full text-left mb-2">Incidents</button>
+    <button onclick="navigate('team')" class="block w-full text-left mb-2">Team</button>
+</div>
+
+<!-- MAIN -->
+<div class="flex-1 p-6 overflow-y-auto">
+
+<h1 id="title" class="text-2xl font-bold mb-4">Dashboard</h1>
+
+<div id="content"></div>
+
+</div>
+
+</div>
+
+<script>
+
+/* ================= DUMMY DATA ================= */
+
+let incidents = [
+    { id: "INC-001", type: "Fire", location: "Sector 17", severity: "high", status: "active" },
+    { id: "INC-002", type: "Accident", location: "Highway", severity: "medium", status: "active" },
+    { id: "INC-003", type: "Medical", location: "Hospital Road", severity: "low", status: "resolved" }
+];
+
+let team = [
+    { name: "Raj", role: "Firefighter", status: "on-duty" },
+    { name: "Aman", role: "Paramedic", status: "off-duty" },
+    { name: "Simran", role: "Police", status: "on-duty" }
+];
+
+/* ================= NAVIGATION ================= */
+
+function navigate(page) {
+    document.getElementById("title").innerText = page.toUpperCase();
+
+    if (page === "dashboard") renderDashboard();
+    if (page === "incidents") renderIncidents();
+    if (page === "team") renderTeam();
+}
+
+/* ================= DASHBOARD ================= */
+
+function renderDashboard() {
+    const container = document.getElementById("content");
+
+    container.innerHTML = `
+        <div class="grid grid-cols-3 gap-4 mb-6">
+            <div class="bg-[#18181B] p-4 rounded">Total: ${incidents.length}</div>
+            <div class="bg-red-600 p-4 rounded">Active: ${incidents.filter(i=>i.status==='active').length}</div>
+            <div class="bg-green-600 p-4 rounded">Resolved: ${incidents.filter(i=>i.status==='resolved').length}</div>
+        </div>
+
+        <h2 class="text-lg mb-2">Recent Incidents</h2>
+
+        ${incidents.map(i => `
+            <div class="bg-[#18181B] p-3 mb-2 rounded">
+                ${i.id} - ${i.type} (${i.severity}) - ${i.location}
+            </div>
+        `).join('')}
+    `;
+}
+
+/* ================= INCIDENTS ================= */
+
+function renderIncidents() {
+    const container = document.getElementById("content");
+
+    container.innerHTML = incidents.map(i => `
+        <div class="bg-[#18181B] p-4 mb-3 rounded">
+            <b>${i.id}</b><br>
+            Type: ${i.type}<br>
+            Location: ${i.location}<br>
+            Severity: ${i.severity}<br>
+            Status: ${i.status}
+        </div>
+    `).join('');
+}
+
+/* ================= TEAM ================= */
+
+function renderTeam() {
+    const container = document.getElementById("content");
+
+    container.innerHTML = team.map(t => `
+        <div class="bg-[#18181B] p-4 mb-3 rounded">
+            <b>${t.name}</b><br>
+            Role: ${t.role}<br>
+            Status: ${t.status}
+        </div>
+    `).join('');
+}
+
+/* ================= INIT ================= */
+
+navigate('dashboard');
+
+</script>
+
+</body>
+</html>
